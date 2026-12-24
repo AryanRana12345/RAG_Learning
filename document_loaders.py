@@ -18,6 +18,15 @@ def load_text_file():
             print(f"Metadata: {doc.metadata["source"]}")
     finally:
         os.remove(temp_file_path)
+def pdf_loader(pdf_path:str):
+    loader = PyPDFLoader(pdf_path)
+    documents = loader.load()
+    print(f"Loaded {len(documents)} document(s)")
+    for i,doc in enumerate(documents):
+        print(f"Document {i} Summary: {doc.page_content[:100]}....")
+        print(f"Metadata: {doc.metadata}")
+        print(doc)
 
 if __name__ == "__main__":
-    load_text_file()
+    # load_text_file()
+    pdf_loader("Aryan Rana Resume Bain.pdf")
