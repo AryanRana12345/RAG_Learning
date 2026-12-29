@@ -46,10 +46,10 @@ def similarity_search_with_score():
             documents=SAMPLE_DOCS,embedding=embedding_model,persist_directory=tmpdir
         )
         query="Explain Pine Cones."
-        results_with_scores = vectorstore.similarity_search_with_score(query,k=2)
-        for i,(doc,score) in enumerate(results_with_scores):
-            similarity_score = 1/(1+score)
-            print(f"Result {i+1}: {doc.page_content} with score {similarity_score} and metadata as {doc.metadata} ")
+        results_with_scores = vectorstore.similarity_search(query,k=2)
+        for i,doc in enumerate(results_with_scores):
+            # similarity_score = 1/(1+score)
+            print(f"Result {i+1}: {doc.page_content} and metadata as {doc.metadata} ")
 
 if __name__ == "__main__":
     similarity_search_with_score()
