@@ -51,5 +51,15 @@ def similarity_search_with_score():
             # similarity_score = 1/(1+score)
             print(f"Result {i+1}: {doc.page_content} and metadata as {doc.metadata} ")
 
+def metadata_filtering():
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
+        vectorstore=Chroma.from_documents(
+            documents=SAMPLE_DOCS,embedding=embedding_model,persist_directory=tmpdir
+        )
+        query="Only Databasse related topics please"
+        result = vectorstore.similarity_search(query,k=5,filter={"topic":"database"})
+        for i,doc in enumerate(result):
+            print(f"Result {i+1}: {doc.page_content} with Source as {doc.metadata["source"]} and topic as {doc.metadata["topic"]}")
 if __name__ == "__main__":
-    similarity_search_with_score()
+    #similarity_search_with_score()
+    metadata_filtering()
