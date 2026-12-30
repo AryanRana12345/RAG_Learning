@@ -81,5 +81,17 @@ def recursive_text_splitter():
     for c,chunk in enumerate(chunks):
         print(f"Chunk Size {c+1}: {len(chunk.page_content)}")
         print(f"Chunk {c+1}: {chunk.page_content} with Source as {chunk.metadata["source"]}")
+def chunk_size_comparison():
+    sizes = [200, 500, 1000]
+    for size in sizes:
+        splitter = RecursiveCharacterTextSplitter(
+            chunk_size=size, chunk_overlap=size
+        )
+        chunks = splitter.split_text(SAMPLE_TEXT)
+        print(f" Size {size}: {len(chunks)} chunks")
+        for i,chunk in enumerate(chunks):
+            print(f"{size} Category Chunk {i}: {chunk}")
+
 if __name__ == "__main__":
-    recursive_text_splitter()
+    # recursive_text_splitter()
+    chunk_size_comparison()
