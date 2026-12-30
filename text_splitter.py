@@ -91,7 +91,35 @@ def chunk_size_comparison():
         print(f" Size {size}: {len(chunks)} chunks")
         for i,chunk in enumerate(chunks):
             print(f"{size} Category Chunk {i}: {chunk}")
+def overlapping_importance():
+    text = "The quick brown fox jumps over the lazy dog. " * 10
+    no_overlap = RecursiveCharacterTextSplitter(
+        chunk_size=50,chunk_overlap=0
+    )
+    some_overlap = RecursiveCharacterTextSplitter(
+        chunk_size=50,chunk_overlap=20
+    )
+    all_overlap = RecursiveCharacterTextSplitter(
+        chunk_size=50,
+        chunk_overlap=50
+    )
+    chunks_no_overlap = no_overlap.split_text(text)
+    chunks_some_overlap = some_overlap.split_text(text)
+    chunks_all_overlap = all_overlap.split_text(text)
+    print("Without overlap:")
+    print(f"  Chunk 1 end: ...{chunks_no_overlap[0][-20:]}")
+    print(f"  Chunk 2 start: {chunks_no_overlap[1][:20]}...")
 
+    print("\nWith Some overlap:")
+    print(f"  Chunk 1 end: ...{chunks_some_overlap[0][-20:]}")
+    print(f"  Chunk 2 start: {chunks_some_overlap[1][:20]}...")
+
+    print("\nWith all overlap:")
+    print(f"  Chunk 1 end: ...{chunks_all_overlap[0][-20:]}")
+    print(f"  Chunk 2 start: {chunks_all_overlap[1][:20]}...")
+    print(f"  Chunk 2 end: ...{chunks_all_overlap[1][-20:]}")
+    print(f"  Chunk 3 start: {chunks_all_overlap[2][:20]}...")
 if __name__ == "__main__":
     # recursive_text_splitter()
-    chunk_size_comparison()
+    # chunk_size_comparison()
+    overlapping_importance()
